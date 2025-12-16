@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Attendance System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">📸 Smart Attendance</div>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            ☰
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#subject">Subject</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#camera">Camera</a></li>
+            <li><a href="#attendance">Attendance</a></li>
+        </ul>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="hero">
+        <h1>AI Face Recognition Attendance</h1>
+        <p>Automated • Secure • Real-Time</p>
+    </header>
+
+    <main class="container">
+
+        <!-- SUBJECT -->
+        <section class="card" id="subject">
+            <h2>Select Subject</h2>
+            <select id="subjectSelect">
+                <option value="">-- Choose Subject --</option>
+                <option value="Big Data">Big Data</option>
+                <option value="Introduction to IoT">Introduction to IoT</option>
+                <option value="Chemistry">Chemistry</option>
+            </select>
+        </section>
+
+        <!-- REGISTRATION -->
+        <section class="card" id="register">
+            <h2>Student Registration</h2>
+            <input type="text" id="rollInput" placeholder="Roll Number" />
+            <input type="text" id="nameInput" placeholder="Student Name" />
+            <button onclick="registerStudent()">Register Student</button>
+            <p id="registerStatus" class="status"></p>
+        </section>
+
+        <!-- CAMERA -->
+        <section class="card" id="camera">
+            <h2>Live Camera Feed</h2>
+            <div class="camera-box">
+                <img src="http://127.0.0.1:5000/video_feed" alt="Camera Feed">
+            </div>
+            <p class="status">Live stream from backend</p>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section class="card" id="attendance">
+            <h2>Attendance Control</h2>
+            <button class="start-btn" onclick="startAttendance()">Start Attendance</button>
+            <p id="attendanceStatus" class="status"></p>
+        </section>
+
+        <!-- TABLE -->
+        <section class="card">
+            <h2>Attendance Records</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Final Year Project | AI & Computer Vision</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
